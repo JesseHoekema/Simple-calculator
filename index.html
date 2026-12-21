@@ -3,47 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
+    <title>Scientific Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="calculator">
         <div class="display">
-            <input type="text" id="inputBox" value="0" placeholder="0" disabled>
+            <div class="mode-indicator">
+                <span id="angleMode">DEG</span>
+                <span id="shiftMode"></span>
+            </div>
+            <input type="text" id="inputBox" value="0" disabled>
+            <div class="preview" id="previewBox"></div>
         </div>
-        <div class="row">
-        <button type="button" class="opr">AC</button>
-        <button type="button" class="opr">DEL</button>
-        <button type="button" class="opr">%</button>
-        <button type="button" class="opr">/</button>
+        <div class="scientific-keypad">
+            <button class="btn-function" onclick="toggleShift()">2nd/INV</button>
+            <button class="btn-function" onclick="appendFunction('sin(')">sin</button>
+            <button class="btn-function" onclick="appendFunction('cos(')">cos</button>
+            <button class="btn-function" onclick="appendFunction('tan(')">tan</button>
+            <button class="btn-function" onclick="appendFunction('asin(')">asin</button>
+            <button class="btn-function" onclick="appendFunction('acos(')">acos</button>
+            <button class="btn-function" onclick="appendFunction('atan(')">atan</button>
+            <button class="btn-function" onclick="appendFunction('ln(')">ln</button>
+            <button class="btn-function" onclick="appendFunction('log(')">log</button>
+            <button class="btn-function" onclick="appendFunction('sqrt(')">√</button>
+            <button class="btn-function" onclick="appendFunction('abs(')">abs</button>
+            <button class="btn-function" onclick="appendFunction('!')">!</button>
+            <button class="btn-function" onclick="appendFunction('^')">x^y</button>
+            <button class="btn-function" onclick="appendConstant('π')">π</button>
+            <button class="btn-function" onclick="appendConstant('e')">e</button>
+            <button class="btn-function" onclick="appendFunction('1/(')">1/x</button>
+            <button class="btn-function" onclick="appendFunction('Ans')">Ans</button>
+            <button class="btn-function" onclick="toggleAngleMode()">DEG/RAD</button>
         </div>
-        <div class="row">
-        <button type="button">7</button>
-        <button type="button">8</button>
-        <button type="button">9</button>
-        <button type="button" class="opr">*</button>
-        </div>
-        <div class="row">
-        <button type="button">4</button>
-        <button type="button">5</button>
-        <button type="button">6</button>
-        <button type="button" class="opr">+</button>
-        </div>
-        <div class="row">
-        <button type="button">1</button>
-        <button type="button">2</button>
-        <button type="button">3</button>
-        <button type="button" class="opr">-</button>
-        </div>
-        <div class="row">
-        <button type="button" id="plusminus">&#xB1;</button>
-        <button type="button">0</button>
-        <button type="button">.</button>
-        <button type="button" id="eqBtn">=</button>
+        <div class="main-keypad">
+            <button class="btn" onclick="clearAll()">AC</button>
+            <button class="btn" onclick="deleteLast()">DEL</button>
+            <button class="btn-opr" onclick="appendOperator('%')">%</button>
+            <button class="btn-opr" onclick="appendOperator('/')">÷</button>
+            <button class="btn" onclick="appendNumber('7')">7</button>
+            <button class="btn" onclick="appendNumber('8')">8</button>
+            <button class="btn" onclick="appendNumber('9')">9</button>
+            <button class="btn-opr" onclick="appendOperator('*')">×</button>
+            <button class="btn" onclick="appendNumber('4')">4</button>
+            <button class="btn" onclick="appendNumber('5')">5</button>
+            <button class="btn" onclick="appendNumber('6')">6</button>
+            <button class="btn-opr" onclick="appendOperator('+')">+</button>
+            <button class="btn" onclick="appendNumber('1')">1</button>
+            <button class="btn" onclick="appendNumber('2')">2</button>
+            <button class="btn" onclick="appendNumber('3')">3</button>
+            <button class="btn-opr" onclick="appendOperator('-')">-</button>
+            <button class="btn" onclick="toggleSign()">±</button>
+            <button class="btn" onclick="appendNumber('0')">0</button>
+            <button class="btn" onclick="appendOperator('.')">.</button>
+            <button class="btn-opr" onclick="calculate()">=</button>
         </div>
     </div>
     <script src="script.js"></script>
-
-    
 </body>
 </html>
